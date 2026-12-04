@@ -1,15 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Independent HTTPS probe</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://st.max.ru; connect-src https://ech24-max-intake.rustik-avezov.workers.dev https://ech24-surname-pilot.rustik-avezov.workers.dev; base-uri 'none'; form-action 'none'">
+<title>ECH24 integration probe</title>
+<script src="./probe.js" defer></script>
 </head>
 <body>
 <h1>ECH24: HTTPS OK</h1>
-<p>Independent GitHub Pages control. No scripts, API or authentication.</p>
-<p>Probe revision: 2026-12-04-02</p>
+<p>Probe revision: 2026-12-04-03</p>
+<p>Диагностика подключения. Рабочие данные и авторизация не используются.</p>
+<button id="run" type="button">Запустить проверку</button>
+<dl>
+<dt>MAX Bridge script</dt><dd id="script">Pending</dd>
+<dt>MAX Bridge object</dt><dd id="bridge">Pending</dd>
+<dt>MAX initData</dt><dd id="init">Pending</dd>
+<dt>Production API /health</dt><dd id="main">Pending</dd>
+<dt>Pilot API /health</dt><dd id="pilot">Pending</dd>
+</dl>
+<p id="done" role="status"></p>
 </body>
 </html>
